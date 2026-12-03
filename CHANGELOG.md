@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.45.0
+
+- Update runtime and development dependencies.
+- Set the minimum supported Python version to 3.11.
+
 ## 0.44.7
 
 - Make the annotations for account and purchase lists and bulk archive downloads readable on Python 3.9.

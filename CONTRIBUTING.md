@@ -1,7 +1,7 @@
 # Contributing to the GMT Python SDK
 
 Use Python 3.11 or later and Docker to run the repository checks. The SDK
-itself supports Python 3.9 or later.
+itself supports Python 3.11 or later.
 
 ```sh
 sh scripts/check-sdk.sh
