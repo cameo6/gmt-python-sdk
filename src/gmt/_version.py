@@ -1,2 +1,2 @@
 __title__ = "gmt"
-__version__ = "0.44.7"  # x-release-please-version
+__version__ = "0.45.0"  # x-release-please-version

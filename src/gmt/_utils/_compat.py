@@ -9,9 +9,6 @@ from typing_extensions import get_args as _get_args, get_origin as _get_origin
 from .._types import StrBytesIntFloat
 from ._datetime_parse import parse_date as _parse_date, parse_datetime as _parse_datetime
 
-_LITERAL_TYPES = {Literal, typing_extensions.Literal}
-
-
 def get_args(tp: type[Any]) -> tuple[Any, ...]:
     return _get_args(tp)
 
@@ -34,7 +31,8 @@ def is_typeddict(tp: Type[Any]) -> bool:
 
 
 def is_literal_type(tp: Type[Any]) -> bool:
-    return get_origin(tp) in _LITERAL_TYPES
+    origin: object = get_origin(tp)
+    return origin is Literal or origin is typing_extensions.Literal
 
 
 def parse_date(value: Union[date, StrBytesIntFloat]) -> date:

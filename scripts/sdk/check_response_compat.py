@@ -43,7 +43,7 @@ def compare(previous, candidate, path):
         if isinstance(old, dict) and isinstance(new, dict):
             yield from compare(old, new, f"{path}.{key}")
         elif isinstance(old, list) and isinstance(new, list) and len(old) == len(new):
-            for index, (before, after) in enumerate(zip(old, new)):
+            for index, (before, after) in enumerate(zip(old, new, strict=True)):
                 yield from compare(before, after, f"{path}.{key}[{index}]")
         else:
             yield f"{path}: changed {key}"

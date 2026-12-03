@@ -3,7 +3,7 @@ set -eu
 
 cd "$(dirname "$0")/.."
 repo=$(pwd)
-work=$(mktemp -d)
+work=$(mktemp -d "${TMPDIR:-/tmp}/gmt-sdk-check.XXXXXX")
 trap 'rm -rf "$work"' EXIT
 
 sh scripts/sdk/generate.sh python "$work"
