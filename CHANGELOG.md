@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.45.1
+
+- Add `delivered_quantity` to bulk purchase status responses. The count includes accounts that were later refunded.
+
 ## 0.45.0
 
 - Update runtime and development dependencies.

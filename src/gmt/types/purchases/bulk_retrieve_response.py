@@ -46,6 +46,9 @@ class TotalPrice(BaseModel):
 
 
 class BulkRetrieveResponse(BaseModel):
+    delivered_quantity: Optional[int] = None
+    """Number of accounts delivered, including any later refunded."""
+
     refunded_quantity: Optional[int] = None
     bulk_purchase_id: int
     """Unique ID of the bulk purchase request"""
