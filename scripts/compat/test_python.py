@@ -8,6 +8,7 @@ from typing import Dict, List, cast
 
 import httpx
 from gmt import APIError, APITimeoutError, AsyncGmt, Gmt
+from gmt.types.purchases import BulkRetrieveResponse
 
 
 PAGE = {"page": 1, "page_size": 1, "sort": "date_desc"}
@@ -24,6 +25,16 @@ def retry_transport(keys):
 
 
 class SyncCompatibility(unittest.TestCase):
+    def test_bulk_delivery_count_distinguishes_zero_from_an_older_response(self):
+        price = {"amount": "1.00", "currency_code": "USD"}
+        order = {
+            "bulk_purchase_id": 104, "country_code": "US", "quantity": 1,
+            "price_per_account": price, "total_price": price, "status": "PENDING",
+            "created_at": "2026-01-01T00:00:00Z", "updated_at": "2026-01-01T00:00:00Z",
+        }
+        self.assertIsNone(BulkRetrieveResponse(**order).delivered_quantity)
+        self.assertEqual(BulkRetrieveResponse(**order, delivered_quantity=0).delivered_quantity, 0)
+
     def test_health_response_keeps_python_field_aliases(self):
         with Gmt(**OPTIONS) as client:
             health = client.service.health_check()
